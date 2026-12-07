@@ -1,0 +1,83 @@
+{
+  "updated": "2026-12-05",
+  "monoRepoUrl": "https://git.internal.example.com/gaussdb/ai-knowledge-base",
+  "lanes": [
+    {
+      "name": "开发",
+      "subtitle": "需求规划 → 架构设计 → 内核/工具编码 → 评审合入 → 构建打包 → 发布准备",
+      "caps": [
+        {"stage":"需求规划","name":"需求拆解与特性分析","level":"L1","desc":"从特性单/客户诉求生成研发任务与影响清单","strength":"需求初稿拆解提速明显，减少漏项","blocker":"GaussDB 跨版本特性差异与隐含约束仍需专家补齐","owner":"研发组","marker":"","linkLabel":"研发知识仓","linkUrl":"https://git.internal.example.com/gaussdb/ai-knowledge-base/tree/main/kb/rd"},
+        {"stage":"架构设计","name":"方案对比与 ADR 沉淀","level":"L2","desc":"输出多方案权衡并归档带版本边界的决策记录","strength":"历史架构决策可追溯，新人上手成本下降","blocker":"跨内核模块隐式耦合关系缺少结构化依赖图","owner":"架构组","marker":"","linkLabel":"ADR 决策库","linkUrl":"https://git.internal.example.com/gaussdb/ai-knowledge-base/tree/main/kb/rd/adr"},
+        {"stage":"内核/工具编码","name":"AI Coding 辅助编码","level":"L2","desc":"基于知识仓上下文生成内核补丁、工具代码与单测","strength":"常规工具与外围模块代码生成采纳率高","blocker":"C/C++ 大内核上下文极长，复杂锁/事务逻辑易幻觉","owner":"内核组","marker":"","linkLabel":"AI Coding","linkUrl":"https://git.internal.example.com/gaussdb/ai-skills/tree/main/skills/ai-coding"},
+        {"stage":"内核/工具编码","name":"符号与错误码精准检索","level":"L1","desc":"结合代码符号与日志错误码快速定位源码位置","strength":"跨仓查错误码、调用链比人肉翻代码快","blocker":"缺少全仓 SCIP 符号索引与多分支版本预过滤","owner":"平台组","marker":"","linkLabel":"代码检索","linkUrl":"https://code-search.internal.example.com"},
+        {"stage":"评审合入","name":"Code Review 自动审查","level":"L2","desc":"自动拦截已知内存泄漏、并发与规范高危模式","strength":"历史故障沉淀成规则后，低级返工明显减少","blocker":"误报率偏高时易引发疲劳，需补历史 PR 重放评测","owner":"研发组","marker":"","linkLabel":"Code-Review","linkUrl":"https://git.internal.example.com/gaussdb/ai-skills/tree/main/skills/code-review"},
+        {"stage":"评审合入","name":"变更影响面推演","level":"L1","desc":"根据代码 Diff 列出受影响模块、参数与告警项","strength":"能提前提醒下游测试与运维关注变更点","blocker":"研发模块与运维告警/测试用例尚未通过统一主键打通","owner":"平台组","marker":"","linkLabel":"","linkUrl":""},
+        {"stage":"构建打包","name":"CI 自动构建与制品登记","level":"L3","desc":"流水线自动产出带 digest 的不可变构建制品","strength":"制品 100% 可追溯，已形成三域联动底座","blocker":"定制分支构建元数据与发版说明尚未自动同步知识层","owner":"构建组","marker":"","linkLabel":"CI 流水线","linkUrl":"https://ci.internal.example.com/gaussdb"},
+        {"stage":"发布准备","name":"生产变更直接执行","level":"L0","desc":"明确不授权 AI 直接操作现网发布与变更","strength":"安全治理边界清晰，可控可审","blocker":"主动设为安全红线（仅生成变更单，人工执行）","owner":"发布组","marker":"禁区","linkLabel":"","linkUrl":""}
+      ]
+    },
+    {
+      "name": "测试",
+      "subtitle": "测试设计 → 自动化脚本 → 执行调度 → 缺陷定位 → 版本回归 → 质量准出",
+      "caps": [
+        {"stage":"测试设计","name":"场景与边界用例生成","level":"L1","desc":"基于需求、SQL 语法与历史逃逸缺陷生成候选用例","strength":"能把线上真实故障模式快速转为异常测试场景","blocker":"复杂分布式事务/主备切换边界仍依赖资深测试设计","owner":"测试组","marker":"","linkLabel":"测试知识仓","linkUrl":"https://git.internal.example.com/gaussdb/ai-knowledge-base/tree/main/kb/qa"},
+        {"stage":"自动化脚本","name":"自动化用例生成与自愈","level":"L2","desc":"自动编写 SQL/接口/E2E 用例并在语法变动时修复","strength":"重复性回归脚本编写效率大幅提升","blocker":"环境前置造数与复杂集群依赖缺少标准化 Skill 封装","owner":"自动化组","marker":"","linkLabel":"QA Skill","linkUrl":"https://git.internal.example.com/gaussdb/ai-skills/tree/main/skills/qa-auto"},
+        {"stage":"执行调度","name":"变更驱动测试执行","level":"L3","desc":"按代码变更自动筛选并调度分布式测试流水线","strength":"门禁执行时间显著缩短，资源利用率提升","blocker":"TIA 跳过策略可能掩盖偶发 Flaky，需防漏测","owner":"CI组","marker":"","linkLabel":"测试平台","linkUrl":"https://qa.internal.example.com/gaussdb"},
+        {"stage":"缺陷定位","name":"Bug-Digger 根因初判","level":"L1","desc":"对海量失败用例聚类，区分环境抖动/Flaky/代码缺陷","strength":"大幅压缩每日构建失败的人工分诊耗时","blocker":"跨节点日志与内核 Core Dump 联合归因能力不足","owner":"测试组","marker":"","linkLabel":"Bug-Digger","linkUrl":"https://git.internal.example.com/gaussdb/ai-skills/tree/main/skills/bug-digger"},
+        {"stage":"缺陷定位","name":"自动判定缺陷可忽略","level":"L0","desc":"无稳定复现或制品证据时强制拦截转人工","strength":"严防模型盲目跳过真缺陷","blocker":"缺证据即停策略：禁止仅凭模型置信度豁免失败","owner":"测试组","marker":"缺证据即停","linkLabel":"","linkUrl":""},
+        {"stage":"版本回归","name":"精准回归集选择","level":"L2","desc":"结合代码变更与历史逃逸缺陷库推荐必跑回归集","strength":"高危模块回归命中率高，减少全量盲跑","blocker":"缺“同版本不同构建 A/B”的制品级覆盖对比视图","owner":"回归组","marker":"","linkLabel":"回归推荐","linkUrl":"https://git.internal.example.com/gaussdb/ai-skills/tree/main/skills/regression-select"},
+        {"stage":"质量准出","name":"发布质量报告与门禁","level":"L2","desc":"自动汇总测试覆盖、遗留缺陷与风险项，人审放行","strength":"报告生成从小时级降到分钟级，口径统一","blocker":"多版本定制分支的能力差异清单仍需半人工核对","owner":"质量组","marker":"","linkLabel":"","linkUrl":""}
+      ]
+    },
+    {
+      "name": "运维",
+      "subtitle": "部署升级 → 监控巡检 → 现网排障 → 变更维护 → 复盘反哺 → 容灾演练",
+      "caps": [
+        {"stage":"部署升级","name":"部署制品与版本登记","level":"L3","desc":"自动登记各环境实际运行的 GaussDB 制品 digest 与配置","strength":"实时掌握现网真实版本，打通研发/测试核对链","blocker":"客户离线私有化现场的制品版本回传仍不完整","owner":"运维组","marker":"","linkLabel":"制品 MCP","linkUrl":"https://git.internal.example.com/gaussdb/ai-skills/tree/main/mcp/artifact-truth"},
+        {"stage":"部署升级","name":"生产集群直接变更","level":"L0","desc":"明确不授权 AI 直接执行生产扩容、升级与参数修改","strength":"守住现网高危操作红线","blocker":"主动设为安全红线（仅生成预检与操作单，人执行）","owner":"运维组","marker":"禁区","linkLabel":"","linkUrl":""},
+        {"stage":"监控巡检","name":"告警降噪与慢SQL巡检","level":"L2","desc":"按集群/根因聚类告警，自动识别慢SQL与锁等待异常","strength":"有效压缩告警风暴，值班无效打扰显著降低","blocker":"多指标因果拓扑尚未完全接入，复杂级联抖动易漏聚","owner":"SRE组","marker":"","linkLabel":"慢SQL诊断","linkUrl":"https://git.internal.example.com/gaussdb/ai-skills/tree/main/skills/slow-sql-diag"},
+        {"stage":"现网排障","name":"Bug-Digger 现网根因定位","level":"L2","desc":"结合日志、变更与历史复盘给出带出处的根因假设","strength":"值班 MTTR 明显下降，新人也能快速拿到排查思路","blocker":"不同版本参数默认值差异大，缺版本硬过滤易串台","owner":"SRE组","marker":"","linkLabel":"Bug-Digger","linkUrl":"https://git.internal.example.com/gaussdb/ai-skills/tree/main/skills/bug-digger"},
+        {"stage":"现网排障","name":"Runbook 智能推荐","level":"L1","desc":"按报错码与症状匹配对应版本的应急处置手册","strength":"常用故障手册检索快，附带历史案例出处","blocker":"存量手册散落多平台且部分过时，缺自动漂移巡检","owner":"SRE组","marker":"","linkLabel":"运维知识仓","linkUrl":"https://git.internal.example.com/gaussdb/ai-knowledge-base/tree/main/kb/ops"},
+        {"stage":"现网排障","name":"自动执行止血动作","level":"L0","desc":"当前不授权 AI 自动切主备、杀会话或回滚集群","strength":"避免误判引发次生雪崩事故","blocker":"主动红线：目标需先补齐沙箱演练与人工审批门禁","owner":"SRE组","marker":"禁区","linkLabel":"","linkUrl":""},
+        {"stage":"变更维护","name":"变更前风险与过时清单","level":"L1","desc":"变更前反查受影响的监控项、Runbook 与历史雷区","strength":"提前拦截高危配置变更引发的现网事故","blocker":"与研发 PR 变更语义尚未形成自动化联动触发","owner":"变更组","marker":"","linkLabel":"","linkUrl":""},
+        {"stage":"复盘反哺","name":"事故复盘与三域反哺","level":"L2","desc":"自动拉时间线出复盘初稿，并拆解给运维/测试/研发沉淀","strength":"一次故障同时反哺 Runbook、回归用例和 PR 规则","blocker":"知识回写审批与历史事故回归验证流程尚未全自动","owner":"运维组","marker":"","linkLabel":"复盘反哺","linkUrl":"https://git.internal.example.com/gaussdb/ai-skills/tree/main/skills/postmortem-loop"},
+        {"stage":"容灾演练","name":"智能故障注入与演练设计","level":"L1","desc":"按历史高危故障自动生成主备切换与容灾演练方案","strength":"已验证演练脚本草稿生成可行性","blocker":"尚未与隔离演练环境打通闭环验证，列为下阶段目标","owner":"演练组","marker":"目标态","linkLabel":"","linkUrl":""}
+      ]
+    }
+  ],
+  "kbs": [
+    {"domain":"研发","name":"存储引擎（Storage Engine）","owner":"内核-存储组","status":"已就绪","path":"kb/rd/storage-engine/","url":"https://git.internal.example.com/gaussdb/ai-knowledge-base/tree/main/kb/rd/storage-engine","desc":"行存/列存、WAL 日志、Buffer Pool 与 Checkpoint 核心源码逆向与设计规范","reverse":"done","forward":"done","exp":"wip"},
+    {"domain":"研发","name":"SQL 优化器与执行器","owner":"内核-SQL组","status":"建设中","path":"kb/rd/sql-engine/","url":"https://git.internal.example.com/gaussdb/ai-knowledge-base/tree/main/kb/rd/sql-engine","desc":"代价模型、执行计划生成、并行算子与常见计划跳变踩坑经验","reverse":"done","forward":"wip","exp":"wip"},
+    {"domain":"研发","name":"分布式事务与高可用（HA）","owner":"内核-分布式组","status":"建设中","path":"kb/rd/dist-txn-ha/","url":"https://git.internal.example.com/gaussdb/ai-knowledge-base/tree/main/kb/rd/dist-txn-ha","desc":"GTM/MVCC 分布式事务、主备复制流、脑裂与仲裁切换机理","reverse":"wip","forward":"done","exp":"todo"},
+    {"domain":"研发","name":"管控工具链与 OM","owner":"工具链组","status":"已就绪","path":"kb/rd/tools-om/","url":"https://git.internal.example.com/gaussdb/ai-knowledge-base/tree/main/kb/rd/tools-om","desc":"部署安装、备份恢复、升级脚本与周边 CLI 工具规范","reverse":"done","forward":"done","exp":"done"},
+    {"domain":"研发","name":"多版本能力与参数矩阵","owner":"架构组","status":"建设中","path":"kb/rd/version-matrix/","url":"https://git.internal.example.com/gaussdb/ai-knowledge-base/tree/main/kb/rd/version-matrix","desc":"各活跃大版本与定制分支的 GUC 参数默认值、不兼容变更与废弃清单","reverse":"wip","forward":"done","exp":"wip"},
+    {"domain":"测试","name":"SQL 语法与兼容性用例知识库","owner":"测试-兼容性组","status":"已就绪","path":"kb/qa/sql-compat/","url":"https://git.internal.example.com/gaussdb/ai-knowledge-base/tree/main/kb/qa/sql-compat","desc":"Oracle/MySQL 兼容模式差异、边界用例设计模板与历史逃逸缺陷","reverse":"done","forward":"done","exp":"wip"},
+    {"domain":"测试","name":"分布式故障注入与压测库","owner":"测试-性能组","status":"建设中","path":"kb/qa/chaos-perf/","url":"https://git.internal.example.com/gaussdb/ai-knowledge-base/tree/main/kb/qa/chaos-perf","desc":"TPC-C/TPC-H 压测基线、网络分区/磁盘满等故障注入场景知识","reverse":"todo","forward":"wip","exp":"wip"},
+    {"domain":"运维","name":"现网排障 Runbook 与故障库","owner":"SRE-应急组","status":"已就绪","path":"kb/ops/runbooks/","url":"https://git.internal.example.com/gaussdb/ai-knowledge-base/tree/main/kb/ops/runbooks","desc":"高频现网报错码处置手册、应急止血边界与历史 P1 复盘根因集","reverse":"done","forward":"done","exp":"done"},
+    {"domain":"运维","name":"慢 SQL 与性能调优经验库","owner":"SRE-DBA组","status":"建设中","path":"kb/ops/perf-tuning/","url":"https://git.internal.example.com/gaussdb/ai-knowledge-base/tree/main/kb/ops/perf-tuning","desc":"锁等待、连接风暴、索引失效与内存 OOM 典型现场特征与调优手册","reverse":"wip","forward":"wip","exp":"done"}
+  ],
+  "skills": [
+    {"icon":"shield","name":"Code Review Agent","category":"编码与评审","type":"Skill 仓","level":"L2","owner":"研发效能组","desc":"基于历史 PR 意见与线上事故沉淀的 GaussDB 专属代码审查技能，自动拦截并发锁、内存与规范风险","cmd":"skill install gaussdb/code-review","url":"https://git.internal.example.com/gaussdb/ai-skills/tree/main/skills/code-review"},
+    {"icon":"search","name":"Bug-Digger 根因挖掘","category":"排障与根因","type":"Agent / Skill","level":"L2","owner":"SRE & 测试共建","desc":"联合日志、堆栈、最近代码变更与历史复盘，一键输出带出处的根因假设与排查优先级","cmd":"skill install gaussdb/bug-digger","url":"https://git.internal.example.com/gaussdb/ai-skills/tree/main/skills/bug-digger"},
+    {"icon":"code","name":"GaussDB AI Coding","category":"编码与评审","type":"IDE Skill","level":"L2","owner":"内核工具组","desc":"挂载模块责任田知识与代码规范，在 IDE 内提供内核与周边工具的高精度上下文编码","cmd":"skill install gaussdb/ai-coding","url":"https://git.internal.example.com/gaussdb/ai-skills/tree/main/skills/ai-coding"},
+    {"icon":"activity","name":"慢 SQL 与锁等待诊断","category":"运维与巡检","type":"Skill 仓","level":"L2","owner":"SRE-DBA组","desc":"自动解析执行计划、等待事件与锁链，给出索引/改写/参数调整建议并附版本边界","cmd":"skill install gaussdb/slow-sql-diag","url":"https://git.internal.example.com/gaussdb/ai-skills/tree/main/skills/slow-sql-diag"},
+    {"icon":"target","name":"精准回归集推荐","category":"测试与回归","type":"Skill / CI","level":"L2","owner":"测试平台组","desc":"根据 PR 代码 Diff 与历史逃逸缺陷映射，自动选出高危必跑回归用例集","cmd":"skill install gaussdb/regression-select","url":"https://git.internal.example.com/gaussdb/ai-skills/tree/main/skills/regression-select"},
+    {"icon":"link","name":"制品与部署实况 MCP","category":"MCP 工具","type":"MCP 服务","level":"L3","owner":"基础平台组","desc":"只读回源各环境实际部署 artifact digest 与 CI 测试运行记录，彻底解决同版本 A/B 构建核对","cmd":"mcp add gaussdb-artifact-truth --url https://mcp.internal.example.com/artifact","url":"https://git.internal.example.com/gaussdb/ai-skills/tree/main/mcp/artifact-truth"},
+    {"icon":"refresh","name":"事故复盘三域反哺器","category":"运维与巡检","type":"Skill 仓","level":"L2","owner":"运维组","desc":"将一次故障复盘自动拆解为：运维 Runbook 补丁 + 测试回归用例草稿 + 研发 PR 评审规则","cmd":"skill install gaussdb/postmortem-loop","url":"https://git.internal.example.com/gaussdb/ai-skills/tree/main/skills/postmortem-loop"},
+    {"icon":"layers","name":"版本能力差异查询 MCP","category":"MCP 工具","type":"MCP 服务","level":"L1","owner":"架构组","desc":"按指定版本区间精确查询 GUC 参数默认值变更、特性支持度与不兼容升级提示","cmd":"mcp add gaussdb-version-diff --url https://mcp.internal.example.com/version-diff","url":"https://git.internal.example.com/gaussdb/ai-skills/tree/main/mcp/version-diff"}
+  ],
+  "platforms": [
+    {"group":"知识与代码基建","icon":"book","name":"GaussDB 统一知识总仓","tag":"Git 真相源","desc":"研发/测试/运维分责任田共建的统一 Markdown 知识仓库，支持 PR 评审与版本追溯","url":"https://git.internal.example.com/gaussdb/ai-knowledge-base"},
+    {"group":"知识与代码基建","icon":"cpu","name":"WeKnora 知识检索服务","tag":"混合检索 / MCP","desc":"承接历史 PDF/Word/飞书存量文档的多模态解析、混合检索与 Go 内置 MCP 出口","url":"https://weknora.internal.example.com"},
+    {"group":"知识与代码基建","icon":"zap","name":"团队共享 Skill 总仓","tag":"Skills / MCP","desc":"集中托管 code_review、bug-digger、ai-coding 等全团队共建的 SKILL.md 与 MCP 工具","url":"https://git.internal.example.com/gaussdb/ai-skills"},
+    {"group":"知识与代码基建","icon":"search","name":"代码符号与错误码检索","tag":"SCIP / Zoekt","desc":"全仓函数定义、调用链与报错码毫秒级精确字面检索","url":"https://code-search.internal.example.com"},
+    {"group":"研发与测试平台","icon":"git","name":"CI/CD 与制品登记中心","tag":"Artifact Digest","desc":"统一构建流水线与不可变构建制品登记，打通 commit → artifact → test → deploy","url":"https://ci.internal.example.com/gaussdb"},
+    {"group":"研发与测试平台","icon":"check","name":"分布式测试执行平台","tag":"QA 门禁","desc":"SQL 兼容性、性能压测与变更驱动回归测试调度平台","url":"https://qa.internal.example.com/gaussdb"},
+    {"group":"研发与测试平台","icon":"bug","name":"缺陷与逃逸问题库","tag":"Defect Tracking","desc":"研发与测试缺陷流转、逃逸根因标注与回归用例关联入口","url":"https://bugs.internal.example.com/gaussdb"},
+    {"group":"运维与可观测平台","icon":"activity","name":"现网监控与告警大盘","tag":"Observability","desc":"GaussDB 集群指标、慢 SQL、锁等待与告警聚合实况视图","url":"https://monitor.internal.example.com/gaussdb"},
+    {"group":"运维与可观测平台","icon":"server","name":"发布与现网部署系统","tag":"Deploy Truth","desc":"查询各环境实际运行的构建版本、变更窗口与发布审批记录","url":"https://deploy.internal.example.com/gaussdb"},
+    {"group":"运维与可观测平台","icon":"file","name":"事故管理与复盘库","tag":"Post-mortem","desc":"现网故障时间线、根因确认与三域改进项跟踪","url":"https://incident.internal.example.com/gaussdb"},
+    {"group":"团队共建与组会","icon":"compass","name":"知识责任田认领规范","tag":"共建指南","desc":"源码逆向 + 设计正向 + 经验汇聚三路构建标准与目录模板","url":"https://git.internal.example.com/gaussdb/ai-knowledge-base/blob/main/CONTRIBUTING.md"},
+    {"group":"团队共建与组会","icon":"calendar","name":"每周点亮组会纪要","tag":"周会治理","desc":"记录每周新点亮节点、卡点认领人及下周攻关目标","url":"https://wiki.internal.example.com/gaussdb/ai-weekly"}
+  ]
+}
